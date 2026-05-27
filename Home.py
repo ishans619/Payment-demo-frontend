@@ -128,7 +128,7 @@ with col1:
                 response = requests.post(
                     f"{BASE_URL}/orders",
                     params={"productName": product_name, "amount": amount},
-                    timeout=10
+                    timeout=60
                 )
                 if response.ok:
                     data = response.json()
@@ -156,7 +156,7 @@ with col2:
                 response = requests.post(
                     f"{BASE_URL}/payments",
                     params={"orderId": order_id, "idempotencyKey": idempotency_key},
-                    timeout=10
+                    timeout=60
                 )
                 if response.ok:
                     data = response.json()
@@ -185,7 +185,7 @@ with col3:
     )
     if st.button("Fetch Order", use_container_width=True):
         try:
-            response = requests.get(f"{BASE_URL}/orders/{lookup_order_id}", timeout=10)
+            response = requests.get(f"{BASE_URL}/orders/{lookup_order_id}", timeout=60)
             if response.ok:
                 st.success("Order fetched successfully")
                 st.json(response.json())
@@ -206,7 +206,7 @@ with col4:
     )
     if st.button("Fetch Payment", use_container_width=True):
         try:
-            response = requests.get(f"{BASE_URL}/payments/{payment_reference}", timeout=10)
+            response = requests.get(f"{BASE_URL}/payments/{payment_reference}", timeout=60)
             if response.ok:
                 st.success("Payment fetched successfully")
                 st.json(response.json())
@@ -231,7 +231,7 @@ with col5:
     )
     if st.button("Fetch Order Details", use_container_width=True):
         try:
-            response = requests.get(f"{BASE_URL}/orders/{details_order_id}/details", timeout=10)
+            response = requests.get(f"{BASE_URL}/orders/{details_order_id}/details", timeout=60)
             if response.ok:
                 st.success("Order details fetched successfully")
                 st.json(response.json())
@@ -254,7 +254,7 @@ with col6:
     )
     if st.button("Fetch Payment History", use_container_width=True):
         try:
-            response = requests.get(f"{BASE_URL}/orders/{history_order_id}/payments", timeout=10)
+            response = requests.get(f"{BASE_URL}/orders/{history_order_id}/payments", timeout=60)
             if response.ok:
                 st.success("Payment history fetched successfully")
                 st.json(response.json())
@@ -282,7 +282,7 @@ with c1:
             response = requests.post(
                 f"{BASE_URL}/webhook",
                 json={"paymentReference": webhook_payment_reference, "eventType": "payment_intent.succeeded"},
-                timeout=10
+                timeout=60
             )
             if response.ok:
                 data = response.json()
@@ -301,7 +301,7 @@ with c2:
             response = requests.post(
                 f"{BASE_URL}/webhook",
                 json={"paymentReference": webhook_payment_reference, "eventType": "payment_intent.payment_failed"},
-                timeout=10
+                timeout=60
             )
             if response.ok:
                 data = response.json()
@@ -318,7 +318,7 @@ with c3:
     retry_order_id = st.session_state.last_order_id if st.session_state.last_order_id else 1
     if st.button("Retry Payment", use_container_width=True):
         try:
-            response = requests.post(f"{BASE_URL}/orders/{retry_order_id}/payments/retry", timeout=10)
+            response = requests.post(f"{BASE_URL}/orders/{retry_order_id}/payments/retry", timeout=60)
             if response.ok:
                 data = response.json()
                 st.session_state.last_payment_reference = data.get("paymentReference")
