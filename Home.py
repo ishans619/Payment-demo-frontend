@@ -4,7 +4,7 @@ import os
 
 BASE_URL = os.getenv(
     "BACKEND_URL",
-    "https://payment-demo-app-latest.onrender.com"
+    "https://payment-demo-app-latest.onrender.com/api"
 )
 st.set_page_config(
     page_title="Payment Demo UI",
